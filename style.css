@@ -166,3 +166,6 @@ header .logo img{height:50px}
 @media(max-width:900px){.dc2{flex-direction:row}.dc2 .ph{width:34%}}
 @media(max-width:560px){.dc2 .ph{min-height:150px}}
 @media(max-width:900px){nav,nav.open{gap:0}nav a{padding:10px 0}.hero h1 em{white-space:normal}.hg>*{min-width:0}.hero h1{font-size:clamp(30px,8vw,40px)}}
+.fbtn{display:flex;gap:12px;flex-wrap:wrap}.fbtn .btn{flex:1 1 200px;justify-content:center}
+.btn.wa{background:#1f9d57}.btn.wa:hover{background:#188049}
+@media(max-width:900px){nav a{padding:13px 0}}
