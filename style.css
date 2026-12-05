@@ -167,7 +167,7 @@ header .logo img{height:50px}
 @media(max-width:560px){.dc2 .ph{min-height:150px}}
 @media(max-width:900px){nav,nav.open{gap:0}nav a{padding:10px 0}.hero h1 em{white-space:normal}.hg>*{min-width:0}.hero h1{font-size:clamp(30px,8vw,40px)}}
 .fbtn{display:flex;gap:12px;flex-wrap:wrap}.fbtn .btn{flex:1 1 200px;justify-content:center}
-.btn.wa{background:#1f9d57}.btn.wa:hover{background:#188049}
+.btn.wa{background:var(--teal)}.btn.wa:hover{background:var(--teal-d)}
 @media(max-width:900px){nav a{padding:13px 0}}
 @media(min-width:901px){.hero h1 em{white-space:normal}.hero-bg{width:56%;-webkit-mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.5) 26%,#000 62%),linear-gradient(to bottom,#000 78%,transparent);mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.5) 26%,#000 62%),linear-gradient(to bottom,#000 78%,transparent)}.hero .hg>div:first-child{max-width:600px}}
 .dc2 .ph{min-height:230px}.dc2 .ph img{object-position:50% 30%}
