@@ -161,3 +161,7 @@ details.box p{padding:0 26px 22px}
 @media(max-width:560px){header .logo b{font-size:16px}header .logo small{display:none}}
 header .btn.sm,.logo b,.logo small{white-space:nowrap}header .wrap{gap:20px}nav{gap:20px}
 @media(max-width:1320px){.tel{display:none}}
+header .logo img{height:50px}
+.dc2 .ph{width:32%;min-height:190px;flex:none}.dc2 .ph .big svg{width:48px;height:48px}.dc2 .tx{justify-content:center}
+@media(max-width:900px){.dc2{flex-direction:row}.dc2 .ph{width:34%}}
+@media(max-width:560px){.dc2 .ph{min-height:150px}}
