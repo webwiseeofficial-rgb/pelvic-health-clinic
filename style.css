@@ -169,3 +169,4 @@ header .logo img{height:50px}
 .fbtn{display:flex;gap:12px;flex-wrap:wrap}.fbtn .btn{flex:1 1 200px;justify-content:center}
 .btn.wa{background:#1f9d57}.btn.wa:hover{background:#188049}
 @media(max-width:900px){nav a{padding:13px 0}}
+@media(min-width:901px){.hero h1 em{white-space:normal}.hero-bg{width:56%;-webkit-mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.5) 26%,#000 62%),linear-gradient(to bottom,#000 78%,transparent);mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.5) 26%,#000 62%),linear-gradient(to bottom,#000 78%,transparent)}.hero .hg>div:first-child{max-width:600px}}
