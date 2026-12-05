@@ -1,0 +1,1 @@
+document.getElementById('f').onsubmit=function(e){e.preventDefault();var f=e.target;location.href='mailto:clinicpelvichealth@gmail.com?subject='+encodeURIComponent('Rendez-vous : '+f.s.value)+'&body='+encodeURIComponent(f.m.value+'\n\n'+f.n.value+' '+f.t.value)};
