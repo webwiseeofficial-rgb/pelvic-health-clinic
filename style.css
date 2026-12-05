@@ -165,3 +165,4 @@ header .logo img{height:50px}
 .dc2 .ph{width:32%;min-height:190px;flex:none}.dc2 .ph .big svg{width:48px;height:48px}.dc2 .tx{justify-content:center}
 @media(max-width:900px){.dc2{flex-direction:row}.dc2 .ph{width:34%}}
 @media(max-width:560px){.dc2 .ph{min-height:150px}}
+@media(max-width:900px){nav,nav.open{gap:0}nav a{padding:10px 0}.hero h1 em{white-space:normal}.hg>*{min-width:0}.hero h1{font-size:clamp(30px,8vw,40px)}}
