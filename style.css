@@ -171,3 +171,8 @@ header .logo img{height:50px}
 @media(max-width:900px){nav a{padding:13px 0}}
 @media(min-width:901px){.hero h1 em{white-space:normal}.hero-bg{width:56%;-webkit-mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.5) 26%,#000 62%),linear-gradient(to bottom,#000 78%,transparent);mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.5) 26%,#000 62%),linear-gradient(to bottom,#000 78%,transparent)}.hero .hg>div:first-child{max-width:600px}}
 .dc2 .ph{min-height:230px}.dc2 .ph img{object-position:50% 30%}
+.lgb{border:1.5px solid var(--line);border-radius:999px;padding:7px 15px;font-weight:700;font-size:13.5px;color:var(--navy);white-space:nowrap;text-decoration:none;background:#fff}.lgb:hover{border-color:var(--teal);color:var(--teal)}
+@media(max-width:900px){.lgb{margin-left:auto}#burger{margin-left:0}html[dir=rtl] .lgb{margin-left:0;margin-right:auto}html[dir=rtl] #burger{margin-right:0}}
+@media(min-width:901px){html[dir=rtl] .hero-bg{-webkit-mask-image:linear-gradient(to left,transparent 0,rgba(0,0,0,.5) 26%,#000 62%),linear-gradient(to bottom,#000 78%,transparent);mask-image:linear-gradient(to left,transparent 0,rgba(0,0,0,.5) 26%,#000 62%),linear-gradient(to bottom,#000 78%,transparent)}}
+html[dir=rtl] nav a,html[dir=rtl] .btn{letter-spacing:0}
+@media(max-width:560px){header .wrap{gap:8px}header .logo{gap:8px;min-width:0}header .logo img{height:44px}header .logo b{font-size:14.5px}.lgb{padding:6px 11px;font-size:12.5px}#burger{padding:8px 12px;font-size:13px}}
