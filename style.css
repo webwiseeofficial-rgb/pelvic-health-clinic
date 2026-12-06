@@ -176,3 +176,5 @@ header .logo img{height:50px}
 @media(min-width:901px){html[dir=rtl] .hero-bg{-webkit-mask-image:linear-gradient(to left,transparent 0,rgba(0,0,0,.5) 26%,#000 62%),linear-gradient(to bottom,#000 78%,transparent);mask-image:linear-gradient(to left,transparent 0,rgba(0,0,0,.5) 26%,#000 62%),linear-gradient(to bottom,#000 78%,transparent)}}
 html[dir=rtl] nav a,html[dir=rtl] .btn{letter-spacing:0}
 @media(max-width:560px){header .wrap{gap:8px}header .logo{gap:8px;min-width:0}header .logo img{height:44px}header .logo b{font-size:14.5px}.lgb{padding:6px 11px;font-size:12.5px}#burger{padding:8px 12px;font-size:13px}}
+.dbox .btn{white-space:nowrap}.dbox>div{min-width:0}
+@media(max-width:700px){.dbox{flex-wrap:wrap}.dbox>div{flex:1 1 0}.dbox .btn{width:100%;justify-content:center;margin:8px 0 0!important}}
