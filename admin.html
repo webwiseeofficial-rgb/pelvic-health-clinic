@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Administration | Pelvic Health Clinic</title><meta name="robots" content="noindex,nofollow"><link rel="icon" href="assets/logo-mark.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b2f4f;--teal:#0f8a96;--teal-d:#0b6d77;--royal:#1f8fd1;--ice:#eef7fa;--ink:#16324a;--mute:#5b7388;--line:#dcebf0;--ok:#168a4a;--err:#c0392b}
+*{box-sizing:border-box;margin:0}body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:var(--ice);line-height:1.5}
+button,input,select,textarea{font:inherit;color:inherit}[hidden]{display:none!important}
+.bar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar .in{max-width:1100px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bar img{width:36px;height:36px;border-radius:8px;object-fit:cover}.bar b{color:var(--navy);font-size:17px}.bar small{display:block;color:var(--mute);font-size:12px}
+.sp{flex:1}.wrap{max-width:1100px;margin:0 auto;padding:22px 20px 60px}
+.btn{border:0;background:var(--teal);color:#fff;font-weight:700;padding:10px 18px;border-radius:10px;cursor:pointer}.btn:hover{background:var(--teal-d)}.btn[disabled]{opacity:.6;cursor:wait}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}.btn.ghost:hover{background:var(--ice)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.login{max-width:400px;margin:9vh auto 0}.login h1{color:var(--navy);font-size:22px;margin-bottom:4px}.login p{color:var(--mute);font-size:14px;margin-bottom:16px}
+label{display:block;font-weight:600;font-size:13px;margin:12px 0 5px;color:var(--navy)}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
+.msg{margin-top:12px;font-size:14px;font-weight:600}.msg.err{color:var(--err)}.msg.ok{color:var(--ok)}
+.tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap;align-items:center}.tab{border:1px solid var(--line);background:#fff;padding:9px 16px;border-radius:999px;font-weight:700;cursor:pointer;color:var(--mute)}.tab.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.tabs select{width:auto;margin-left:auto;padding:8px 12px;border-radius:999px;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}.kpi small{color:var(--mute);font-size:12.5px;font-weight:600}.kpi b{display:block;font-size:28px;color:var(--navy);line-height:1.2}
+.kpi.act b{color:var(--teal-d)}
+.today{color:var(--mute);font-size:14px;margin:-4px 0 14px}.today b{color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:14px}
+h2{font-size:16px;color:var(--navy);margin-bottom:12px}
+.leg{display:flex;gap:14px;font-size:12.5px;color:var(--mute);margin-bottom:6px}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.chart{width:100%;height:auto;display:block}
+.row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin-bottom:10px;font-size:14px}.row .n{font-weight:700;color:var(--navy)}
+.row .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row .t small{color:var(--mute)}
+.row .b{grid-column:1/-1;height:6px;background:var(--ice);border-radius:99px;overflow:hidden}.row .b i{display:block;height:100%;background:var(--teal);border-radius:99px}
+.empty{color:var(--mute);font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}@media(max-width:640px){.two{grid-template-columns:1fr}}
+.hint{font-size:12.5px;color:var(--mute);margin-top:4px}
+</style></head><body>
+
+<section id="setup" class="wrap" hidden><div class="card login"><h1>Configuration requise</h1><p>Ouvrez le fichier <b>supabase-config.js</b> et remplacez l’URL du projet et la clé « anon public » (Supabase &gt; Project Settings &gt; API).</p></div></section>
+
+<section id="login" class="wrap" hidden>
+ <form class="card login" id="lf"><h1>Espace administrateur</h1><p>Pelvic Health Clinic</p>
+  <label for="em">Email</label><input id="em" type="email" autocomplete="username" required>
+  <label for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="current-password" required>
+  <div style="margin-top:16px"><button class="btn" id="lb" style="width:100%">Se connecter</button></div><div class="msg err" id="le" role="alert"></div></form>
+</section>
+
+<div id="app" hidden>
+ <div class="bar"><div class="in"><img src="assets/logo-mark.jpg" alt=""><div><b>Pelvic Health Clinic</b><small id="who"></small></div><span class="sp"></span><a class="btn ghost" href="/" target="_blank" rel="noopener" style="text-decoration:none">Voir le site</a><button class="btn ghost" id="out">Déconnexion</button></div></div>
+ <main class="wrap">
+  <div class="tabs"><button class="tab on" data-t="stats">Statistiques</button><button class="tab" data-t="contact">Coordonnées</button>
+   <select id="days" aria-label="Période"><option value="7">7 derniers jours</option><option value="30" selected>30 derniers jours</option><option value="90">90 derniers jours</option></select></div>
+
+  <div id="p-stats">
+   <p class="today" id="today"></p>
+   <div class="kpis" id="kpis"></div>
+   <div class="card"><h2>Fréquentation par jour</h2><div class="leg"><span><i style="background:#bfe3e8"></i>Pages vues</span><span><i style="background:var(--teal)"></i>Visiteurs</span></div><div id="chart"></div></div>
+   <div class="grid">
+    <div class="card"><h2>Pages les plus visitées</h2><div id="pages"></div></div>
+    <div class="card"><h2>Provenance du trafic</h2><div id="sources"></div></div>
+    <div class="card"><h2>Appareils</h2><div id="devices"></div></div>
+    <div class="card"><h2>Langue du site</h2><div id="langs"></div></div>
+   </div>
+   <p class="hint" style="margin-top:14px">Un visiteur = un navigateur. Vos propres visites ne sont pas comptées depuis l’appareil où vous vous êtes connecté. Les « clics » comptent les appuis sur le téléphone, WhatsApp et l’email.</p>
+  </div>
+
+  <div id="p-contact" hidden>
+   <form class="card" id="cf" style="max-width:720px"><h2>Coordonnées affichées sur le site</h2>
+    <p class="hint" style="margin:-6px 0 6px">Les changements apparaissent sur toutes les pages (français et arabe) : en-tête, contact, pied de page, boutons d’appel et de rendez-vous.</p>
+    <div class="two"><div><label for="phone">Téléphone</label><input id="phone" inputmode="tel" required placeholder="0672 13 98 77"><div class="hint" id="telprev"></div></div>
+     <div><label for="whatsapp">WhatsApp</label><input id="whatsapp" inputmode="tel" placeholder="Laisser vide = même numéro"></div></div>
+    <label for="email">Email</label><input id="email" type="email" required>
+    <label for="address_fr">Adresse (français)</label><input id="address_fr" required>
+    <label for="address_ar">Adresse (arabe)</label><input id="address_ar" dir="rtl" required>
+    <div style="margin-top:18px"><button class="btn" id="sb">Enregistrer</button></div><div class="msg" id="sm" role="status"></div></form>
+  </div>
+ </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="supabase-config.js"></script>
+<script>
+(function(){
+var C=window.PC_CONFIG||{},$=function(i){return document.getElementById(i)};
+function show(id){['setup','login','app'].forEach(function(x){$(x).hidden=x!==id})}
+if(!C.url||!C.key||C.url.indexOf('VOTRE')>-1||!window.supabase){show('setup');return}
+var sb=supabase.createClient(C.url,C.key,{auth:{persistSession:true,autoRefreshToken:true}});
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function nf(n){return Number(n||0).toLocaleString('fr-FR')}
+
+/* ---- Connexion ---- */
+$('lf').onsubmit=function(e){e.preventDefault();$('lb').disabled=true;$('le').textContent='';
+ sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value}).then(function(r){
+  $('lb').disabled=false;if(r.error){$('le').textContent='Email ou mot de passe incorrect.';return}
+  start(r.data.session)})};
+$('out').onclick=function(){sb.auth.signOut().then(function(){show('login')})};
+sb.auth.getSession().then(function(r){if(r.data.session)start(r.data.session);else show('login')});
+
+var started=false;
+function start(session){
+ try{localStorage.setItem('pc_notrack','1')}catch(e){}
+ loadStats().then(function(ok){
+  if(!ok){return}
+  $('who').textContent=session.user.email;show('app');
+  if(!started){started=true;loadSettings()}
+ });
+}
+
+/* ---- Onglets ---- */
+Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(b){b.onclick=function(){
+ Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(x){x.classList.toggle('on',x===b)});
+ $('p-stats').hidden=b.dataset.t!=='stats';$('p-contact').hidden=b.dataset.t!=='contact';$('days').hidden=b.dataset.t!=='stats'}});
+$('days').onchange=function(){loadStats()};
+
+/* ---- Statistiques ---- */
+var LABELS={'/':'Accueil','/services':'Services','/medecins':'Médecins','/urologie':'Urologie','/bilan-urodynamique':'Bilan urodynamique','/reeducation-perineale':'Rééducation périnéale','/reeducation-fonctionnelle':'Rééducation fonctionnelle','/conseils':'Conseils','/contact':'Contact'};
+function pageLabel(p){var isAr=p==='/ar'||p.indexOf('/ar/')===0,base=isAr?(p.slice(3)||'/'):p;return (isAr?'AR · ':'')+(LABELS[base]||base)}
+function bars(id,items,labelFn,valFn,sub){
+ var el=$(id);if(!items||!items.length){el.innerHTML='<p class="empty">Pas encore de données.</p>';return}
+ var max=Math.max.apply(null,items.map(valFn))||1;
+ el.innerHTML=items.map(function(it){var v=valFn(it);
+  return '<div class="row"><span class="t">'+esc(labelFn(it))+(sub?' <small>'+esc(sub(it))+'</small>':'')+'</span><span class="n">'+nf(v)+'</span><span class="b"><i style="width:'+Math.max(3,Math.round(v/max*100))+'%"></i></span></div>'}).join('')}
+var DEV={mobile:'Mobile',tablet:'Tablette',desktop:'Ordinateur'},LG={fr:'Français',ar:'العربية'};
+function drawChart(d){
+ var W=720,H=220,pl=34,pb=24,pt=8,n=d.length,max=Math.max(4,Math.max.apply(null,d.map(function(x){return x.views}))),
+  step=Math.ceil(max/4),top=step*4,bw=(W-pl)/n,s='';
+ for(var i=0;i<=4;i++){var y=pt+(H-pt-pb)*(1-i/4);s+='<line x1="'+pl+'" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="#dcebf0"/><text x="'+(pl-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#5b7388">'+(step*i)+'</text>'}
+ d.forEach(function(x,i){var h1=(H-pt-pb)*x.views/top,h2=(H-pt-pb)*x.visitors/top,xx=pl+i*bw+bw*.15,w=bw*.7,base=H-pb,
+  dt=new Date(x.day+'T00:00:00'),lab=dt.toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+  s+='<g><title>'+lab+' : '+x.views+' pages vues, '+x.visitors+' visiteurs</title><rect x="'+xx+'" y="'+(base-h1)+'" width="'+w+'" height="'+h1+'" rx="2" fill="#bfe3e8"/><rect x="'+(xx+w*.2)+'" y="'+(base-h2)+'" width="'+(w*.6)+'" height="'+h2+'" rx="2" fill="#0f8a96"/><rect x="'+(pl+i*bw)+'" y="0" width="'+bw+'" height="'+H+'" fill="transparent"/></g>';
+  if(i%Math.ceil(n/8)===0||i===n-1)s+='<text x="'+(xx+w/2)+'" y="'+(H-6)+'" text-anchor="middle" font-size="11" fill="#5b7388">'+lab+'</text>'});
+ $('chart').innerHTML='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Fréquentation par jour">'+s+'</svg>'}
+function loadStats(){
+ return sb.rpc('admin_stats',{p_days:parseInt($('days').value,10)}).then(function(r){
+  if(r.error){
+   var forb=/forbidden|permission denied/i.test(r.error.message||'')||r.error.code==='42501';
+   if(forb){sb.auth.signOut();show('login');$('le').textContent='Ce compte n’est pas autorisé à accéder à l’administration.'}
+   else{show('login');$('le').textContent='Erreur : '+(r.error.message||'impossible de charger les statistiques')+' (le script SQL a-t-il été exécuté ?)'}
+   return false}
+  var s=r.data,t=s.totals;
+  $('today').innerHTML='Aujourd’hui : <b>'+nf(s.today.visitors)+'</b> visiteur'+(s.today.visitors>1?'s':'')+' · <b>'+nf(s.today.views)+'</b> page'+(s.today.views>1?'s':'')+' vue'+(s.today.views>1?'s':'');
+  $('kpis').innerHTML=[['Visiteurs',t.visitors],['Pages vues',t.views],['Sessions',t.sessions],['Clics téléphone',t.calls,1],['Clics WhatsApp',t.whatsapp,1],['Clics email',t.emails,1]].map(function(k){return '<div class="kpi'+(k[2]?' act':'')+'"><small>'+k[0]+'</small><b>'+nf(k[1])+'</b></div>'}).join('');
+  drawChart(s.daily);
+  bars('pages',s.pages,function(p){return pageLabel(p.path)},function(p){return p.views},function(p){return p.visitors+' visiteur'+(p.visitors>1?'s':'')});
+  bars('sources',s.sources,function(p){return p.label==='Direct'?'Accès direct':p.label},function(p){return p.n});
+  bars('devices',s.devices,function(p){return DEV[p.label]||p.label},function(p){return p.n});
+  bars('langs',s.langs,function(p){return LG[p.label]||p.label},function(p){return p.n});
+  return true})}
+
+/* ---- Coordonnées ---- */
+function intl(p){var d=String(p||'').replace(/[^\d+]/g,'');if(!d)return'';if(d[0]==='+')return d;if(d.slice(0,2)==='00')return'+'+d.slice(2);if(d[0]==='0')return'+213'+d.slice(1);return'+'+d}
+var F=['phone','whatsapp','email','address_fr','address_ar'];
+function prev(){var t=intl($('phone').value);$('telprev').textContent=t?'Lien d’appel : '+t:''}
+$('phone').oninput=prev;
+function loadSettings(){sb.from('site_settings').select('*').eq('id',1).maybeSingle().then(function(r){
+ if(r.data){F.forEach(function(k){$(k).value=r.data[k]||''});prev()}})}
+$('cf').onsubmit=function(e){e.preventDefault();var m=$('sm');m.className='msg';m.textContent='';
+ var ph=$('phone').value.trim();
+ if(ph.replace(/\D/g,'').length<8){m.className='msg err';m.textContent='Numéro de téléphone invalide.';return}
+ var row={id:1,updated_at:new Date().toISOString()};F.forEach(function(k){row[k]=$(k).value.trim()});
+ $('sb').disabled=true;
+ sb.from('site_settings').upsert(row).select().then(function(r){$('sb').disabled=false;
+  if(r.error||!r.data||!r.data.length){m.className='msg err';m.textContent='Échec de l’enregistrement : '+((r.error&&r.error.message)||'droits insuffisants');return}
+  m.className='msg ok';m.textContent='Enregistré. Le site est à jour.'})};
+})();
+</script></body></html>
